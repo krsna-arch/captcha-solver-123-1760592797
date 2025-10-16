@@ -2,10 +2,10 @@ const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 
 const car = {
-  x: canvas.width / 2 - 25,
-  y: canvas.height - 120,
   width: 50,
   height: 100,
+  x: canvas.width / 2 - 25,
+  y: canvas.height - 120,
   speed: 5
 };
 
@@ -17,20 +17,22 @@ const keys = {
 };
 
 function drawCar() {
-  ctx.fillStyle = '#e22';
+  ctx.fillStyle = '#FF0000';
   ctx.beginPath();
-  // Draw simple car shape: rectangle body
+  // Car body
   ctx.fillRect(car.x, car.y, car.width, car.height);
-  // Wheels
-  ctx.fillStyle = '#111';
-  ctx.fillRect(car.x + 5, car.y + 10, 15, 15);
-  ctx.fillRect(car.x + 30, car.y + 10, 15, 15);
-  ctx.fillRect(car.x + 5, car.y + 75, 15, 15);
-  ctx.fillRect(car.x + 30, car.y + 75, 15, 15);
-}
+  
+  // Windows
+  ctx.fillStyle = '#00FFFF';
+  ctx.fillRect(car.x + 10, car.y + 20, 30, 30);
+  ctx.fillRect(car.x + 10, car.y + 60, 30, 20);
 
-function clear() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  // Wheels
+  ctx.fillStyle = '#000';
+  ctx.fillRect(car.x - 10, car.y + 10, 10, 30);
+  ctx.fillRect(car.x + car.width, car.y + 10, 10, 30);
+  ctx.fillRect(car.x - 10, car.y + 60, 10, 30);
+  ctx.fillRect(car.x + car.width, car.y + 60, 10, 30);
 }
 
 function update() {
@@ -54,24 +56,29 @@ function update() {
   if (car.y + car.height > canvas.height) car.y = canvas.height - car.height;
 }
 
-function loop() {
+function clear() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+function gameLoop() {
   clear();
   update();
   drawCar();
-  requestAnimationFrame(loop);
+  requestAnimationFrame(gameLoop);
 }
 
 window.addEventListener('keydown', e => {
-  if (keys.hasOwnProperty(e.key)) {
+  if (e.key in keys) {
     keys[e.key] = true;
     e.preventDefault();
   }
 });
+
 window.addEventListener('keyup', e => {
-  if (keys.hasOwnProperty(e.key)) {
+  if (e.key in keys) {
     keys[e.key] = false;
     e.preventDefault();
   }
 });
 
-loop();
+requestAnimationFrame(gameLoop);
